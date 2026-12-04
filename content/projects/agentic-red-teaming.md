@@ -1,6 +1,8 @@
 ---
 title: Agentic Red Teaming Framework
 description: Multi-agent evaluation of AI system safety and robustness.
+img: /assets/img/thumbnails/project.svg
+img_alt: "Illustration of an orchestrator and parallel workers"
 github: adityajain93/agentic-red-teaming
 importance: 1
 ---

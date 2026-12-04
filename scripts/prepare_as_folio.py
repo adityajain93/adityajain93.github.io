@@ -110,3 +110,14 @@ for project in sorted((repo / "content/projects").glob("*.md")):
 # Curated published external writing, with links to original publishers.
 for article in sorted((repo / "content/writing").glob("*.md")):
     shutil.copyfile(article, root / "src/content/posts" / article.name)
+
+# Small, original schematic thumbnails; no unlicensed publisher artwork.
+thumbs = root / "public/assets/img/thumbnails"
+thumbs.mkdir(parents=True, exist_ok=True)
+for thumb in (repo / "content/thumbnails").glob("*.svg"):
+    shutil.copyfile(thumb, thumbs / thumb.name)
+
+post_card = root / "src/components/blog/PostCard.astro"
+post_card.write_text(post_card.read_text().replace('width="150"\n          height="120"', 'width="120"\n          height="96"\n          style="width: 120px; max-width: 100%; aspect-ratio: 5/4; object-fit: contain;"'))
+project_card = root / "src/components/projects/ProjectCard.astro"
+project_card.write_text(project_card.read_text().replace("height: 200px;", "height: 96px;").replace("object-fit: cover;", "object-fit: contain;").replace("width: 100%;\n    height: 96px;", "width: 120px;\n    max-width: 100%;\n    margin: 1rem 1.25rem 0;\n    height: 96px;"))
