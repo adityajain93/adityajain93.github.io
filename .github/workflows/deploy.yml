@@ -1,42 +1,74 @@
 name: deploy
-
 on:
-  push:
-    branches:
-      - master
-      - main
   pull_request:
-    branches:
-      - master
-      - main
-
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 15 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: personal-site-${{ github.event_name == 'pull_request' && github.head_ref || 'production' }}
+  cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.0.2'
-        bundler-cache: true
-    - name: Install deps
-      run: |
-        npm install -g mermaid.cli
-    - name: Setup deploy options
-      id: setup
-      run: |
-        git config --global user.name "GitHub Action"
-        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        if [[ ${GITHUB_REF} = refs/pull/*/merge ]]; then # pull request
-          echo "SRC_BRANCH=${GITHUB_HEAD_REF}" >> $GITHUB_OUTPUT
-          echo "NO_PUSH=--no-push" >> $GITHUB_OUTPUT
-        elif [[ ${GITHUB_REF} = refs/heads/* ]]; then # branch, e.g. master, source etc
-          echo "SRC_BRANCH=${GITHUB_REF#refs/heads/}" >> $GITHUB_OUTPUT
-        fi
-        echo "DEPLOY_BRANCH=gh-pages" >> $GITHUB_OUTPUT
-    - name: Deploy website 
-      run:  yes | bash bin/deploy --verbose ${{ steps.setup.outputs.NO_PUSH }}
-                    --src ${{ steps.setup.outputs.SRC_BRANCH }} 
-                    --deploy ${{ steps.setup.outputs.DEPLOY_BRANCH }} 
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: dadangnh/as-folio
+          ref: 6a30d3e835830233f655820d42cde41d9b61ed2c
+          path: .as-folio
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Personalize pinned template
+        run: python3 scripts/prepare_as_folio.py .as-folio
+      - name: Install locked dependencies
+        working-directory: .as-folio
+        run: |
+          corepack enable
+          yarn install --immutable
+        env:
+          HUSKY: '0'
+      - name: Build Astro site
+        working-directory: .as-folio
+        env:
+          ASTRO_SITE: https://adityajain.in
+          ASTRO_BASE: /
+        run: yarn build
+      - name: Validate generated pages
+        run: |
+          for page in index.html publications/index.html projects/index.html blog/index.html cv/index.html; do
+            test -s ".as-folio/dist/$page"
+          done
+          grep -q 'Aditya Jain' .as-folio/dist/index.html
+          test "$(cat .as-folio/dist/CNAME)" = adityajain.in
+          touch .as-folio/dist/.nojekyll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: .as-folio/dist
+          include-hidden-files: true
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-preview
+          path: dist
+      - name: Publish existing GitHub Pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          cname: adityajain.in

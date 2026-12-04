@@ -1,23 +1,39 @@
 ---
-layout: about
-title: about
+layout: personal
+title: About
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Applied Research Scientist. Crew Captain. Moto. Etc.
-
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  # address: >
-  #   <p>555 your office number</p>
-  #   <p>123 your address street</p>
-  #   <p>Your City, State 12345</p>
-
-news: true  # includes a list of news items
-selected_papers: false # includes a list of papers marked as "selected={true}"
-social: true  # includes social icons at the bottom of the page
+description: Aditya Jain — machine learning, AI safety and research.
 ---
+<div class="bio" markdown="0">
+<img class="profile" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Aditya Jain" width="116" height="145">
+<h1>Aditya Jain</h1>
+<p class="subtitle">Machine learning · AI safety · Research</p>
+<p>I work on building and understanding machine learning systems, with an interest in AI safety, model evaluation, and interpretability.</p>
+<p>I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. My professional experience includes Meta, SparkCognition, and Ola.</p>
+<div class="social-links"><a href="https://github.com/adityajain93">GitHub</a><a href="https://www.linkedin.com/in/adityajain93/">LinkedIn</a><a href="{{ '/cv/' | relative_url }}">CV</a></div>
+</div>
 
-Aditya Jain is a trained computational scientist from University of Texas at Austin and IIT Roorkee. He has experience deploying large scale machine learning models at organizations like [Meta Platforms](), [SparkCognition]() and [Olacabs]() for billions for users. He loves demystifying the workings of machine learning models and answering, “What is this model learning?” thus making models more interpretable.
+<section markdown="0">
+<div class="section-heading"><h2>Selected research</h2><a href="{{ '/publications/' | relative_url }}">All research ↗</a></div>
+<div class="entry"><time datetime="2020">2020</time><div><h3><a href="https://arxiv.org/abs/2012.10986">Biased Models Have Biased Explanations</a></h3><p class="meta">Fairness and interpretability · arXiv preprint</p><p class="links"><a href="https://arxiv.org/abs/2012.10986">Paper ↗</a></p></div></div>
+</section>
 
-Aditya Jain is a technologist at heart with an avid interest in solving society’s biggest problems using deep learning and artificial intelligence. When he is not researching about the latest advances in machine learning, he can be found running a marathon, dancing, or scuba diving.
+<section markdown="0">
+<div class="section-heading"><h2>Research interests</h2><a href="{{ '/projects/' | relative_url }}">Projects ↗</a></div>
+<p>AI safety and evaluation, machine learning systems, interpretability, and responsible AI.</p>
+</section>
+
+<section markdown="0">
+<div class="section-heading"><h2>News</h2><a href="{{ '/news/' | relative_url }}">Archive ↗</a></div>
+{% assign announcements = site.news | sort: 'date' | reverse %}
+{% for item in announcements limit: 5 %}
+{% if item.inline == true %}
+<div class="entry"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time><div>{{ item.content | markdownify }}</div></div>
+{% endif %}
+{% endfor %}
+</section>
+
+<section markdown="0">
+<div class="section-heading"><h2>Writing</h2><a href="{{ '/writing/' | relative_url }}">Writing ↗</a></div>
+<p class="note">Technical essays and research notes.</p>
+</section>

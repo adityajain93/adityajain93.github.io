@@ -1,0 +1,98 @@
+"""Apply personal content to a pinned upstream as-folio checkout."""
+from pathlib import Path
+import json
+import re
+import shutil
+import sys
+
+root = Path(sys.argv[1]).resolve()
+repo = Path(__file__).resolve().parents[1]
+
+def write(path, content):
+    target = root / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+
+config = root / "src/config/site.ts"
+s = config.read_text()
+s = s.replace("Albert Einstein", "Aditya Jain")
+s = s.replace("einstein@example.com", "adityajain93@gmail.com")
+s = s.replace("A simple, clean, and responsive Astro template for academics. Powered by as-folio.", "Machine learning, AI safety and research.")
+s = re.sub(r"subtitle: `.*?`,", "subtitle: 'Machine learning · AI safety · Research',", s, flags=re.S)
+s = re.sub(r"moreInfo: `.*?`,", "moreInfo: '',", s, flags=re.S)
+for key, value in {"github_username": "adityajain93", "linkedin_username": "adityajain93"}.items():
+    s = s.replace(f"{key}: undefined as string | undefined", f"{key}: '{value}' as string | undefined")
+s = s.replace("scholar_userid: 'qc6CJjYAAAAJ'", "scholar_userid: undefined as string | undefined")
+s = s.replace("inspire_id: '1010907'", "inspire_id: undefined as string | undefined")
+s = s.replace("'/assets/pdf/example_pdf.pdf'", "''")
+s = re.sub(r"items: \[.*?\] as NavItem\[\],", """items: [
+      { label: 'about', href: '/' },
+      { label: 'research', href: '/publications/' },
+      { label: 'projects', href: '/projects/' },
+      { label: 'writing', href: '/blog/' },
+      { label: 'cv', href: '/cv/' },
+    ] as NavItem[],""", s, flags=re.S)
+s = s.replace("default: 'system' as", "default: 'dark' as")
+s = s.replace("dark: 'auto' as string", "dark: '#aac1da' as string")
+s = s.replace("light: 'auto' as string", "light: '#315d8c' as string")
+s = s.replace("position: 'sticky' as", "position: 'normal' as")
+s = s.replace("calendarId: 'test@gmail.com'", "calendarId: ''")
+s = s.replace("name: 'as-folio',", "name: 'Writing',")
+s = s.replace("A simple, clean, and responsive Astro template for academics.", "Technical essays and research notes.")
+s = re.sub(r"displayTags: \[.*?\],", "displayTags: [] as string[],", s)
+for feature in ["altmetric", "dimensions", "inspirehep", "thumbnails", "masonry", "viewTransitions", "scrollable"]:
+    s = s.replace(f"{feature}: true", f"{feature}: false")
+config.write_text(s)
+
+# Retain the existing public portrait and domain, not the template identity.
+shutil.copyfile(repo / "assets/img/prof_pic.jpg", root / "public/assets/img/prof_pic.jpg")
+shutil.copyfile(repo / "CNAME", root / "public/CNAME")
+for path in (root / "src/content").iterdir():
+    if path.is_dir():
+        for f in path.rglob("*"):
+            if f.is_file() and f.suffix in {".md", ".mdx"}:
+                f.unlink()
+
+write("src/data/about.mdx", """I work on building and understanding machine learning systems, with interests in AI safety, evaluation, and interpretability.
+
+I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. My professional experience includes Meta, SparkCognition, and Ola.
+""")
+write("src/data/papers.bib", """@misc{jain2020biased,
+  title={Biased Models Have Biased Explanations},
+  author={Jain, Aditya and others},
+  year={2020},
+  arxiv={2012.10986},
+  html={https://arxiv.org/abs/2012.10986},
+  abbr={arXiv},
+  selected={true}
+}
+""")
+write("src/data/coauthors.yml", "{}\n")
+write("src/data/citations.yml", "{}\n")
+write("src/data/resume.json", json.dumps({"basics": {"name": "Aditya Jain", "url": "https://adityajain.in"}}))
+write("src/data/repositories.yml", "github_users:\n  - adityajain93\ngithub_repos: []\nrepo_description_lines_max: 2\n")
+write("src/data/cv.yml", """cv:
+  name: Aditya Jain
+  website: https://adityajain.in
+  summary: Machine learning and applied research.
+  sections:
+    education:
+      - institution: University of Texas at Austin
+        area: Computational Science, Engineering and Mathematics
+        degree: Masters
+      - institution: Indian Institute of Technology, Roorkee
+        area: Electronics and Communication Engineering
+        degree: Integrated degree
+    experience:
+      - company: Meta Platforms
+        position: Machine learning and applied research
+        start_date: '2022'
+        end_date: present
+""")
+write("src/content/announcements/2023-01-24.md", "---\ndate: 2023-01-24\n---\n\nWebsite launch.\n")
+write("src/content/announcements/2023-01-31.md", "---\ndate: 2023-01-31\n---\n\nTechnically reviewed [Deep Learning and XAI Techniques for Anomaly Detection](https://www.amazon.com/dp/180461775X).\n")
+colors = root / "src/styles/_colors.css"
+with colors.open("a") as f:
+    f.write("\nhtml[data-theme='dark'] { --global-bg-color: #0d0d0e; --global-card-bg-color: #171719; --global-text-color: #e9e9ed; --global-text-color-light: #a6a6ae; --global-divider-color: #303034; --global-footer-bg-color: #0d0d0e; --global-footer-text-color: #a6a6ae; --global-footer-link-color: #aac1da; }\n")
+# Do not publish the bundled example CV.
+(root / "public/assets/pdf/example_pdf.pdf").unlink(missing_ok=True)
