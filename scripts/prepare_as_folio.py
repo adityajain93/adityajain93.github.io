@@ -102,3 +102,7 @@ homepage.write_text(h)
 
 # LinkedIn is the professional profile; remove the redundant CV route.
 (root / "src/pages/cv.astro").unlink(missing_ok=True)
+
+# Curated public project entries.
+for project in sorted((repo / "content/projects").glob("*.md")):
+    shutil.copyfile(project, root / "src/content/projects" / project.name)
