@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: personal-site-${{ github.event_name == 'pull_request' && github.head_ref || 'production' }}
+  group: personal-site-publish
   cancel-in-progress: false
 jobs:
   build:
@@ -55,6 +55,48 @@ jobs:
           name: website-preview
           path: .as-folio/dist
           include-hidden-files: true
+      - name: Build hosted preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'content/research-publications-reviews'
+        working-directory: .as-folio
+        env:
+          ASTRO_SITE: https://adityajain.in
+          ASTRO_BASE: /preview/
+        run: |
+          yarn build
+          test -s dist/publications/index.html
+          grep -q 'Technical articles' dist/publications/index.html
+          rm -f dist/CNAME dist/sitemap-index.xml dist/sitemap-0.xml
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('dist').rglob('*.html'):
+              s = p.read_text()
+              p.write_text(s.replace('</head>', '<meta name="robots" content="noindex, nofollow"></head>', 1))
+          PY
+      - uses: actions/upload-artifact@v6
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'content/research-publications-reviews'
+        with:
+          name: hosted-preview
+          path: .as-folio/dist
+          include-hidden-files: true
+  preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'content/research-publications-reviews'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: hosted-preview
+          path: dist
+      - name: Publish only preview subdirectory
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          destination_dir: preview
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     needs: build
