@@ -58,7 +58,7 @@ My work is guided by the belief that increasingly capable AI systems should be s
 
 My research interests include AI safety evaluation, longitudinal interaction safety, and responsible AI development.
 
-I have worked on large-scale machine learning systems at Meta, SparkCognition, and Ola. I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. More about my professional background and current role can be found on [LinkedIn](https://www.linkedin.com/in/adityajain93/).
+I have worked on large-scale machine learning systems at Meta and Instagram, SparkCognition, and Ola (ride-sharing). I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. My latest professional history and current role can be found [here on LinkedIn](https://www.linkedin.com/in/adityajain93/).
 """)
 write("src/data/papers.bib", """@inproceedings{jain2026whenshould,
   title={When Should the {AI} Stop? From Response-Level Child Safety to Longitudinal Interaction Safety},
