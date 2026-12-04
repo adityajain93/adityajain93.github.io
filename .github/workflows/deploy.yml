@@ -43,9 +43,10 @@ jobs:
         run: yarn build
       - name: Validate generated pages
         run: |
-          for page in index.html publications/index.html projects/index.html blog/index.html cv/index.html; do
+          for page in index.html publications/index.html projects/index.html blog/index.html; do
             test -s ".as-folio/dist/$page"
           done
+          test ! -e .as-folio/dist/cv/index.html
           grep -q 'Aditya Jain' .as-folio/dist/index.html
           test "$(cat .as-folio/dist/CNAME)" = adityajain.in
           touch .as-folio/dist/.nojekyll

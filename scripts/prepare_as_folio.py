@@ -30,7 +30,6 @@ s = re.sub(r"items: \[.*?\] as NavItem\[\],", """items: [
       { label: 'research', href: '/publications/' },
       { label: 'projects', href: '/projects/' },
       { label: 'writing', href: '/blog/' },
-      { label: 'cv', href: '/cv/' },
     ] as NavItem[],""", s, flags=re.S)
 s = s.replace("default: 'system' as", "default: 'dark' as")
 s = s.replace("dark: 'auto' as string", "dark: '#aac1da' as string")
@@ -80,24 +79,7 @@ write("src/data/coauthors.yml", "{}\n")
 write("src/data/citations.yml", "{}\n")
 write("src/data/resume.json", json.dumps({"basics": {"name": "Aditya Jain", "url": "https://adityajain.in"}}))
 write("src/data/repositories.yml", "github_users:\n  - adityajain93\ngithub_repos: []\nrepo_description_lines_max: 2\n")
-write("src/data/cv.yml", """cv:
-  name: Aditya Jain
-  website: https://adityajain.in
-  summary: Machine learning and applied research.
-  sections:
-    education:
-      - institution: University of Texas at Austin
-        area: Computational Science, Engineering and Mathematics
-        degree: Masters
-      - institution: Indian Institute of Technology, Roorkee
-        area: Electronics and Communication Engineering
-        degree: Integrated degree
-    experience:
-      - company: Meta Platforms
-        position: Machine learning and applied research
-        start_date: '2022'
-        end_date: present
-""")
+write("src/data/cv.yml", "cv: {}\n")
 write("src/content/announcements/2023-01-24.md", "---\ndate: 2023-01-24\n---\n\nWebsite launch.\n")
 write("src/content/announcements/2023-01-31.md", "---\ndate: 2023-01-31\n---\n\nTechnically reviewed [Deep Learning and XAI Techniques for Anomaly Detection](https://www.amazon.com/dp/180461775X).\n")
 colors = root / "src/styles/_colors.css"
@@ -117,3 +99,6 @@ h = homepage.read_text()
 h = h.replace(">\n                news\n", ">\n                updates\n")
 homepage.write_text(h)
 # The existing news page serves as the full chronological archive.
+
+# LinkedIn is the professional profile; remove the redundant CV route.
+(root / "src/pages/cv.astro").unlink(missing_ok=True)
