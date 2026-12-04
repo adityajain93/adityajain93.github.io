@@ -120,3 +120,9 @@ post_card = root / "src/components/blog/PostCard.astro"
 post_card.write_text(post_card.read_text().replace('width="150"\n          height="120"', 'width="120"\n          height="96"\n          style="width: 120px; max-width: 100%; aspect-ratio: 5/4; object-fit: contain;"'))
 project_card = root / "src/components/projects/ProjectCard.astro"
 project_card.write_text(project_card.read_text().replace("height: 200px;", "height: 96px;").replace("object-fit: cover;", "object-fit: contain;").replace("width: 100%;\n    height: 96px;", "width: 120px;\n    max-width: 100%;\n    margin: 1rem 1.25rem 0;\n    height: 96px;"))
+
+# Use the supplied portrait rather than the legacy profile picture.
+shutil.copyfile(repo / "assets/img/headshot.webp", root / "public/assets/img/headshot.webp")
+config.write_text(config.read_text().replace("avatar: '/assets/img/prof_pic.jpg'", "avatar: '/assets/img/headshot.webp'"))
+profile = root / "src/components/about/ProfilePhoto.astro"
+profile.write_text(profile.read_text().replace("'/assets/img/prof_pic.jpg'", "'/assets/img/headshot.webp'").replace('height="200"', 'height="250"'))
