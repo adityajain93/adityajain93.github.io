@@ -36,6 +36,7 @@ s = s.replace("default: 'system' as", "default: 'dark' as")
 s = s.replace("dark: 'auto' as string", "dark: '#aac1da' as string")
 s = s.replace("light: 'auto' as string", "light: '#315d8c' as string")
 s = s.replace("position: 'sticky' as", "position: 'normal' as")
+s = s.replace("limit: 5 as number | undefined", "limit: 4 as number | undefined")
 s = s.replace("calendarId: 'test@gmail.com'", "calendarId: ''")
 s = s.replace("name: 'as-folio',", "name: 'Writing',")
 s = s.replace("A simple, clean, and responsive Astro template for academics.", "Technical essays and research notes.")
@@ -104,3 +105,15 @@ with colors.open("a") as f:
     f.write("\nhtml[data-theme='dark'] { --global-bg-color: #0d0d0e; --global-card-bg-color: #171719; --global-text-color: #e9e9ed; --global-text-color-light: #a6a6ae; --global-divider-color: #303034; --global-footer-bg-color: #0d0d0e; --global-footer-text-color: #a6a6ae; --global-footer-link-color: #aac1da; }\n")
 # Do not publish the bundled example CV.
 (root / "public/assets/pdf/example_pdf.pdf").unlink(missing_ok=True)
+
+# Curated rolling updates: only public, approved activity; never review contents.
+for update in sorted((repo / "content/updates").glob("*.md")):
+    if update.name == "README.md":
+        continue
+    shutil.copyfile(update, root / "src/content/announcements" / update.name)
+
+homepage = root / "src/pages/index.astro"
+h = homepage.read_text()
+h = h.replace(">\n                news\n", ">\n                updates\n")
+homepage.write_text(h)
+# The existing news page serves as the full chronological archive.
