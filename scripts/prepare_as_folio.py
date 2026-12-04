@@ -18,7 +18,7 @@ s = config.read_text()
 s = s.replace("Albert Einstein", "Aditya Jain")
 s = s.replace("einstein@example.com", "adityajain93@gmail.com")
 s = s.replace("A simple, clean, and responsive Astro template for academics. Powered by as-folio.", "Machine learning, AI safety and research.")
-s = re.sub(r"subtitle: `.*?`,", "subtitle: 'Machine learning · AI safety · Research',", s, flags=re.S)
+s = re.sub(r"subtitle: `.*?`,", "subtitle: 'AI Safety · Trust & Safety · Child Safety',", s, flags=re.S)
 s = re.sub(r"moreInfo: `.*?`,", "moreInfo: '',", s, flags=re.S)
 for key, value in {"github_username": "adityajain93", "linkedin_username": "adityajain93"}.items():
     s = s.replace(f"{key}: undefined as string | undefined", f"{key}: '{value}' as string | undefined")
@@ -52,9 +52,15 @@ for path in (root / "src/content").iterdir():
             if f.is_file() and f.suffix in {".md", ".mdx"}:
                 f.unlink()
 
-write("src/data/about.mdx", """I work on building and understanding machine learning systems, with interests in AI safety, evaluation, and interpretability.
+write("src/data/about.mdx", """I work at the intersection of machine learning, trust and safety, and AI safety research, with a particular focus on making AI systems safer for children and young people.
 
-I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. My professional experience includes Meta, SparkCognition, and Ola.
+My work is guided by the belief that increasingly capable AI systems should be safe, trustworthy, and equitably accessible, with their benefits shared broadly across society.
+
+My research interests include AI safety evaluation, longitudinal interaction safety, and responsible AI development.
+
+I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. More about my professional background and current role can be found on [LinkedIn](https://www.linkedin.com/in/adityajain93/).
+
+*The views expressed on this website are my own and do not represent those of my employer.*
 """)
 write("src/data/papers.bib", """@inproceedings{jain2026whenshould,
   title={When Should the {AI} Stop? From Response-Level Child Safety to Longitudinal Interaction Safety},
