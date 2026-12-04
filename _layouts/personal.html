@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+<title>{% if page.permalink == '/' %}Aditya Jain{% else %}{{ page.title | escape }} · Aditya Jain{% endif %}</title>
+<link rel="canonical" href="https://adityajain.in{{ page.url }}">
+<link rel="stylesheet" href="{{ '/assets/css/personal.css' | relative_url }}">
+<script>try{var t=localStorage.getItem('personal-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="wordmark" href="{{ '/' | relative_url }}">Aditya Jain</a>
+<nav aria-label="Primary navigation">
+{% assign links = 'Research:/publications/,Projects:/projects/,Writing:/writing/,CV:/cv/' | split: ',' %}
+{% for link in links %}{% assign pair = link | split: ':' %}
+<a href="{{ pair[1] | relative_url }}"{% if page.url == pair[1] %} aria-current="page"{% endif %}>{{ pair[0] }}</a>
+{% endfor %}
+<button id="theme-toggle" type="button" aria-label="Switch to light theme" hidden>☀</button>
+</nav>
+</header>
+<main id="main" class="site-main">{{ content }}</main>
+<footer class="site-footer"><span>© {{ site.time | date: '%Y' }} Aditya Jain</span><a href="https://github.com/adityajain93">GitHub</a></footer>
+<script>
+(function(){var b=document.getElementById('theme-toggle'),r=document.documentElement;function update(){var dark=r.dataset.theme==='dark';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}b.hidden=false;update();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('personal-theme',r.dataset.theme)}catch(e){}update()})})();
+</script>
+</body>
+</html>
