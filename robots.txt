@@ -1,4 +1,4 @@
 User-agent: *
-Disallow:
+Allow: /
 
-Sitemap: https://adityajain93.github.io/sitemap.xml
+Sitemap: https://adityajain.in/sitemap.xml
