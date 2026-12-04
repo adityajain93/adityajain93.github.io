@@ -179,3 +179,6 @@ h += """
 """
 assert "Technical articles</h2>" in h and "Talks &amp; media</h2>" in h
 research.write_text(h)
+
+# Explicitly identify the conference speaking section.
+research.write_text(research.read_text().replace("Talks &amp; media</h2>", "Invited Talks &amp; Panels</h2>"))
