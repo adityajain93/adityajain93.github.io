@@ -145,3 +145,37 @@ h = h.replace('    </article>', '      <h2 class="mt-8">Reviews</h2>\n      <p>A
 h = h.replace("import yaml from 'js-yaml';", "import yaml from 'js-yaml';\nimport { getCollection, render } from 'astro:content';")
 h = h.replace("const badges = site.publications.badges;", "const badges = site.publications.badges;\nconst reviewItems = (await getCollection('announcements')).filter(e => /-(facct|aaai-bridge|www|neurips-xai|emnlp-wnut|icir|ieee-tce|aies|amlds|naacl-wnut|iclr-xai|iclr-reason|iclr-sllm)$/.test(e.id)).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());\nconst reviewEntries = await Promise.all(reviewItems.map(async item => ({item, rendered: await render(item)})));")
 research.write_text(h)
+
+# Bring published articles and speaking engagements into Research.
+h = research.read_text()
+h = h.replace("const reviewEntries = await Promise.all", """const articles = (await getCollection('posts')).filter(p => !p.data.draft && !p.data.hidden && p.data.redirect).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+const talkItems = (await getCollection('announcements')).filter(e => /-(ai4|octoai|dis|ai-user|datahour|kagglex|global-ai)$/.test(e.id)).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+const talks = await Promise.all(talkItems.map(async item => ({item, rendered: await render(item)})));
+const reviewEntries = await Promise.all""")
+h = h.replace('<h2 class="mt-8">Reviews</h2>', """<h2 class="mt-8">Technical articles</h2>
+      <div class="research-articles">
+        {articles.map(post => (
+          <div class="research-item">
+            {post.data.image && <img src={withBase(post.data.image)} alt="" width="96" height="77" loading="lazy" />}
+            <div><a href={post.data.redirect} target="_blank" rel="noopener noreferrer"><strong>{post.data.title}</strong></a><p>{post.data.description} · {post.data.date.getUTCFullYear()}</p></div>
+          </div>
+        ))}
+      </div>
+      <h2 class="mt-8">Talks &amp; media</h2>
+      <div class="research-talks">
+        {talks.map(({item, rendered: {Content}}) => (
+          <div class="research-item"><time datetime={item.data.date.toISOString()}>{item.data.date.toISOString().slice(0,7)}</time><div><Content /></div></div>
+        ))}
+      </div>
+      <h2 class="mt-8">Reviews</h2>""")
+h += """
+<style>
+  .research-item { display: flex; align-items: flex-start; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--global-divider-color); }
+  .research-item img { flex: 0 0 96px; width: 96px; height: 77px; object-fit: contain; border-radius: 5px; }
+  .research-item p { margin: .25rem 0; font-size: .875rem; color: var(--global-text-color-light); }
+  .research-item time { flex: 0 0 4.5rem; font-size: .8rem; color: var(--global-text-color-light); }
+  @media(max-width: 480px) { .research-item { gap: .75rem; } .research-item img { flex-basis: 64px; width:64px; height:52px; } }
+</style>
+"""
+assert "Technical articles</h2>" in h and "Talks &amp; media</h2>" in h
+research.write_text(h)
