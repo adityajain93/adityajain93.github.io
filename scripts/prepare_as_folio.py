@@ -59,8 +59,6 @@ My work is guided by the belief that increasingly capable AI systems should be s
 My research interests include AI safety evaluation, longitudinal interaction safety, and responsible AI development.
 
 I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. More about my professional background and current role can be found on [LinkedIn](https://www.linkedin.com/in/adityajain93/).
-
-*The views expressed on this website are my own and do not represent those of my employer.*
 """)
 write("src/data/papers.bib", """@inproceedings{jain2026whenshould,
   title={When Should the {AI} Stop? From Response-Level Child Safety to Longitudinal Interaction Safety},
@@ -188,3 +186,9 @@ research.write_text(h)
 
 # Explicitly identify the conference speaking section.
 research.write_text(research.read_text().replace("Talks &amp; media</h2>", "Invited Talks &amp; Panels</h2>"))
+
+# Keep the personal-views disclaimer at the bottom of the homepage.
+homepage_text = homepage.read_text()
+assert homepage_text.count("</article>") == 1
+homepage.write_text(homepage_text.replace("</article>", """<p style="margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); font-size: 0.8rem; color: var(--global-text-color-light); font-style: italic;">The views expressed on this website are my own and do not represent those of my employer.</p>
+    </article>"""))
