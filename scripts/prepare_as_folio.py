@@ -29,7 +29,6 @@ s = re.sub(r"items: \[.*?\] as NavItem\[\],", """items: [
       { label: 'about', href: '/' },
       { label: 'research', href: '/publications/' },
       { label: 'projects', href: '/projects/' },
-      { label: 'writing', href: '/blog/' },
     ] as NavItem[],""", s, flags=re.S)
 s = s.replace("default: 'system' as", "default: 'dark' as")
 s = s.replace("dark: 'auto' as string", "dark: '#aac1da' as string")
