@@ -106,3 +106,7 @@ homepage.write_text(h)
 # Curated public project entries.
 for project in sorted((repo / "content/projects").glob("*.md")):
     shutil.copyfile(project, root / "src/content/projects" / project.name)
+
+# Curated published external writing, with links to original publishers.
+for article in sorted((repo / "content/writing").glob("*.md")):
+    shutil.copyfile(article, root / "src/content/posts" / article.name)
