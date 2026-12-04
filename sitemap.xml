@@ -55,6 +55,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://adityajain.in/blog/2026-01-04-safety-pretraining/</loc>
+    <lastmod>2026-01-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adityajain.in/blog/2024-08-07-adapting-llms/</loc>
+    <lastmod>2024-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adityajain.in/blog/2024-08-07-effective-datasets/</loc>
+    <lastmod>2024-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adityajain.in/blog/2024-08-07-when-to-fine-tune/</loc>
+    <lastmod>2024-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://adityajain.in/projects/agentic-red-teaming/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
