@@ -57,9 +57,17 @@ write("src/data/about.mdx", """I work on building and understanding machine lear
 
 I studied computational science at the University of Texas at Austin and engineering at IIT Roorkee. My professional experience includes Meta, SparkCognition, and Ola.
 """)
-write("src/data/papers.bib", """@misc{jain2020biased,
+write("src/data/papers.bib", """@inproceedings{jain2026whenshould,
+  title={When Should the {AI} Stop? From Response-Level Child Safety to Longitudinal Interaction Safety},
+  author={Jain, Aditya},
+  year={2026},
+  booktitle={NeurIPS 2026 Workshop on Child Safety in AI},
+  website={https://childsafety-ai.github.io/}
+}
+
+@misc{jain2020biased,
   title={Biased Models Have Biased Explanations},
-  author={Jain, Aditya and others},
+  author={Jain, Aditya and Ravula, Manish and Ghosh, Joydeep},
   year={2020},
   arxiv={2012.10986},
   html={https://arxiv.org/abs/2012.10986},
