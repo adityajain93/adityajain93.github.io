@@ -192,3 +192,26 @@ homepage_text = homepage.read_text()
 assert homepage_text.count("</article>") == 1
 homepage.write_text(homepage_text.replace("</article>", """<p style="margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); font-size: 0.8rem; color: var(--global-text-color-light); font-style: italic;">The views expressed on this website are my own and do not represent those of my employer.</p>
     </article>"""))
+
+# Independent research interests, kept separate from formal publications.
+h = research.read_text()
+marker = "<h2>Publications</h2>"
+assert h.count(marker) == 1
+h = h.replace(marker, """<section aria-labelledby="research-interests">
+        <h2 id="research-interests">Research Interests &amp; Explorations</h2>
+        <p>I find the sociotechnical challenges surrounding increasingly capable AI systems particularly fascinating to explore. My interests broadly center on understanding and mitigating near-term harms, especially those that disproportionately affect marginalized and vulnerable populations.</p>
+        <p>Below are a few research areas that I enjoy exploring in my own time, along with selected readings, independent research efforts, and evolving ideas.</p>
+        <h3>Child Safety in AI</h3>
+        <p>I am interested in how AI systems affect children and adolescents, particularly the developmental risks of sustained interactions, age-appropriate safeguards, and approaches to measuring and mitigating longitudinal harms.</p>
+        <p><strong>Selected readings &amp; related work</strong></p>
+        <ul><li>When Should the AI Stop? From Response-Level Child Safety to Longitudinal Interaction Safety — see publications below.</li></ul>
+        <h3>AI Risk &amp; Safety Evaluation</h3>
+        <p>I am interested in understanding real-world AI harms, identifying gaps in existing evaluation frameworks, and developing more reliable approaches to measuring and mitigating emerging risks.</p>
+        <p><strong>Selected readings &amp; related work</strong></p>
+        <ul><li><a href="https://arxiv.org/abs/2012.10986">Biased Models Have Biased Explanations</a></li></ul>
+        <h3>Research Notebook</h3>
+        <p>An informal collection of research ideas, observations, and open questions that I am interested in exploring further.</p>
+        <p>I welcome conversations and potential collaborations on these and related topics.</p>
+      </section>
+      <h2 class="mt-8">Publications</h2>""", 1)
+research.write_text(h)
